@@ -1,18 +1,22 @@
 "use client";
 
-import {Badge, LogIn, Plus, Sparkles, User } from "lucide-react";
+import { LogIn, Plus, Sparkles, User } from "lucide-react";
 import Link from "next/link";
 import React, { useState } from "react";
 import { Button } from "./ui/button";
 import { Separator } from "./ui/separator";
 import { Card, CardContent } from "./ui/card";
 import { Avatar, AvatarFallback } from "./ui/avatar";
+import { Badge } from "./ui/badge";
 
 const ChatSideBar = () => {
     const [showAuthModal, setShowAuthModal] = useState(false);
     const [authMode, setAuthMode] = useState<"signin" | "signup">("signin");
     const isAnonymous = true; // Replace with actual authentication logic
     const handleNewchat = () => {}
+    const handleSignOut = () => {
+        // Will Implement sign-out logic here
+    }
     const SideBarContent = () => {
         return (
             <div className="flex h-full flex-col">
@@ -50,7 +54,7 @@ const ChatSideBar = () => {
                     </div>
                   )}
                   {/* Chat History */}
-                  <div className="overflow-hidden p-4">
+                  <div className=" flex-1 overflow-hidden p-4">
                     <p>Chat list will go here...</p>
                   </div>
                   <Separator/>
@@ -65,16 +69,32 @@ const ChatSideBar = () => {
                             </Avatar>
                             <div className="min-h-0 flex-1">
                                 <p className="text-sm font-medium line-clamp-1">Anonymouse User</p>
-                                <div className="flex items-center space-x-1">
+                                <div className="flex mt-0.5 items-center space-x-1">
                                     <Badge variant={isAnonymous ? "secondary" : "default"}>
                                         {isAnonymous ? "Anonymous" : "Signed In"}
                                     </Badge>
+
                                 </div>
 
                             </div>
                         </div>
-                        <h1 className="bg-red-600">done 48.26</h1>
+                        <div>
+                            {! isAnonymous ? ( 
+                               <Button
+                               variant="ghost"
+                               size="icon"
+                               onClick={() => {
+                                setAuthMode("signin");
+                                setShowAuthModal(true);
+                               }}
+                               >
+                                <LogIn className="h-4 w-4"/>
+                               </Button> ) : <Button variant="ghost" size="icon">
+                                <LogIn className="h-4 w-4" onClick={handleSignOut}/>
+                               </Button> }
+                        </div>
                     </div>
+                    
                   </div>
              </div>
 
